@@ -19,9 +19,23 @@
 
 ## Why G-Flow Pro Studio?
 
-**G-Flow Pro Studio** is a rebuild of `flow-mcp` designed around the **MCP TypeScript SDK v2** (`@modelcontextprotocol/server`) and the **MCP Apps specification** (`@modelcontextprotocol/ext-apps`).
+**G-Flow Pro Studio is an AI film studio that lives inside your AI assistant.** Describe a film in chat, and your assistant can storyboard it, shoot it, score it, cut it, caption it, and reframe it for every platform, all from one tool and one interactive workspace.
 
-Instead of dumping raw JSON into chat or forcing you to juggle an external localhost page, G-Flow Pro ships a **self-contained, theme-adaptive React 19 Studio** (`ui://g-flow/studio.html`, bundled to a single HTML file) that renders natively **inline in chat**, in **Antigravity's Side Pane (`aux_pane`)**, **full-page in the Sidebar (`global`)**, or via a **secure 3-step Fullscreen Capability Ladder** in your browser—backed by a durable **SQLite WAL ledger** so jobs, cast bibles, timelines, and credit spend survive every restart.
+It pairs two generation engines, **Google Flow** (your own subscription credits) and the **Gemini API** (Omni 1.2 Flash video, Nano Banana 2.1 images, Lyria 3.5 music, Gemini 3.8 TTS), with a complete local post-production suite: a multi-track timeline editor, voiceover and music mixing with auto-ducking, short-form captions, and a 9:16 subject-tracking reframer. Every shot, character, and edit is saved to a durable local ledger, so nothing is lost when you close the app.
+
+### What you can do
+
+| | |
+| :--- | :--- |
+| 🎬 **Direct** | Storyboard multi-shot films with 40 camera, product, and transition presets. Keep characters on-model across every shot with a reusable Cast Vault, frame pinning, and up to 6 reference images. |
+| ✂️ **Edit** | Refine or extend any clip by 3-10 seconds with plain-language instructions, then assemble the final cut on a multi-track timeline with trims, fades, voiceover, and a ducking music bed. |
+| 🎙️ **Sound** | Record broadcast-ready narration, compose original soundtracks, and burn in word-timed captions in short-form styles. |
+| 📱 **Repurpose** | Turn any widescreen film into a vertical Reel, Short, or TikTok in one click with local subject tracking, at zero credits. |
+| 🛡️ **Spend safely** | Every paid generation shows an exact credit quote first and requires your approval. Interrupted jobs recover cleanly instead of billing twice. |
+
+### One studio, everywhere you work
+
+Studio is a single, theme-adaptive interface (light and dark) built on the **MCP Apps** standard and the **MCP TypeScript SDK v2**. It opens **inline in chat**, in the **Antigravity side pane**, **full-page from the sidebar**, or **fullscreen in your browser**, with no separate app to juggle. Projects, cast, timelines, and credit history persist in a local SQLite database and survive every restart.
 
 ---
 
