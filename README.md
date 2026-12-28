@@ -1,6 +1,6 @@
 <div align="center">
 
-# G-Flow Pro Studio (`G-flow-mcp-app`)
+# G-Flow Pro Studio MCP APP
 
 **A Premium MCP v2 Server & Multi-Surface Interactive Studio for AI Filmmaking**  
 *Dual-Engine Google Flow CDP + Direct Gemini Cloud · Visual Multi-Track NLE · Local 9:16 Subject-Tracking Reframer · Cross-Project Cast Vault*
