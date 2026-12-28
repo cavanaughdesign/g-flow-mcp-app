@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { App as McpApp } from "@modelcontextprotocol/ext-apps";
 
 export interface FullscreenState {
@@ -22,6 +22,7 @@ export function useFullscreen(options: {
   const [isFullscreen, setIsFullscreen] = useState(hostDisplayMode === "fullscreen");
   const [copyableUrl, setCopyableUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const hadNativeFullscreen = useRef(false);
 
   const canUseHostFullscreen = Boolean(availableDisplayModes?.includes("fullscreen"));
 
@@ -32,7 +33,15 @@ export function useFullscreen(options: {
   }, [hostDisplayMode]);
 
   useEffect(() => {
-    const sync = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    const sync = () => {
+      if (document.fullscreenElement) {
+        hadNativeFullscreen.current = true;
+        setIsFullscreen(true);
+      } else if (hadNativeFullscreen.current) {
+        hadNativeFullscreen.current = false;
+        setIsFullscreen(false);
+      }
+    };
     document.addEventListener("fullscreenchange", sync);
     return () => document.removeEventListener("fullscreenchange", sync);
   }, []);
@@ -40,13 +49,25 @@ export function useFullscreen(options: {
   const toggleFullscreen = useCallback(async () => {
     setError(null);
 
-    // 1. Standalone browser tab: use native Browser Fullscreen API
+    // 1. Standalone browser tab: use native Browser Fullscreen API with CSS viewport fallback
     if (!app) {
+      if (isFullscreen && !document.fullscreenElement) {
+        setIsFullscreen(false);
+        return;
+      }
       try {
-        if (document.fullscreenElement) await document.exitFullscreen();
-        else await document.documentElement.requestFullscreen();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Browser fullscreen was blocked.");
+        if (document.fullscreenElement) {
+          await document.exitFullscreen();
+          setIsFullscreen(false);
+        } else if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+          setIsFullscreen(true);
+        } else {
+          setIsFullscreen(true);
+        }
+      } catch {
+        // Headless or policy-restricted frames fall back to full-viewport CSS mode
+        setIsFullscreen((v) => !v);
       }
       return;
     }

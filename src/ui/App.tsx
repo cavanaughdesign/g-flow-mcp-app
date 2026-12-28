@@ -20,6 +20,8 @@ import {
   Download,
   Captions,
   Scissors,
+  Sun,
+  Moon,
 } from "lucide-react";
 import { estimateSceneCredits, TECHNIQUES, type Technique } from "../shared/techniques.js";
 import type { StudioSnapshot, TimelineEdl } from "../shared/types.js";
@@ -92,6 +94,7 @@ function StudioWorkspace({
 }) {
   const [snapshot, setSnapshot] = useState<StudioSnapshot>(initialSnapshot ?? EMPTY_SNAPSHOT);
   const [tab, setTab] = useState<TabId>(initialTab ?? "storyboard");
+  const [themePref, setThemePref] = useState<"auto" | "light" | "dark">("auto");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -516,9 +519,19 @@ function StudioWorkspace({
       }
     : undefined;
 
+  const resolvedTheme: "light" | "dark" =
+    themePref !== "auto"
+      ? themePref
+      : hostContext?.theme === "light" || hostContext?.theme === "dark"
+        ? hostContext.theme
+        : typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+
   return (
     <div
       className={`studio-shell ${fullscreen.isFullscreen ? "fullscreen" : ""}`}
+      data-theme={resolvedTheme}
       style={safePad}
     >
       <header className="studio-header">
@@ -562,6 +575,15 @@ function StudioWorkspace({
           <button
             type="button"
             className="icon-btn"
+            onClick={() => setThemePref(resolvedTheme === "dark" ? "light" : "dark")}
+            aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            title={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {resolvedTheme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
+          </button>
+          <button
+            type="button"
+            className="icon-btn"
             onClick={() => void refresh()}
             disabled={busy}
             aria-label="Refresh Studio"
@@ -573,8 +595,8 @@ function StudioWorkspace({
             type="button"
             className="icon-btn"
             onClick={fullscreen.toggleFullscreen}
-            aria-label={fullscreen.canUseHostFullscreen ? "Toggle fullscreen" : "Open fullscreen in browser"}
-            title={fullscreen.canUseHostFullscreen ? "Toggle fullscreen" : "Open fullscreen in browser"}
+            aria-label={!app || fullscreen.canUseHostFullscreen ? "Toggle fullscreen" : "Open fullscreen in browser"}
+            title={!app || fullscreen.canUseHostFullscreen ? "Toggle fullscreen" : "Open fullscreen in browser"}
           >
             {fullscreen.isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>

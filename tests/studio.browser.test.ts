@@ -27,6 +27,16 @@ it.skipIf(!chrome)("opens the built Studio in Chrome, preserves handoff context 
       const output = page.getByLabel("Output Filename");
       await page.getByText("Demo", { exact: true }).waitFor();
       expect(page.url()).not.toContain("handoff");
+
+      // Light mode & fullscreen toggles
+      const initialTheme = await page.locator(".studio-shell").getAttribute("data-theme");
+      await page.getByRole("button", { name: /Switch to (light|dark) mode/i }).click();
+      expect(await page.locator(".studio-shell").getAttribute("data-theme")).toBe(initialTheme === "light" ? "dark" : "light");
+      await page.getByRole("button", { name: "Toggle fullscreen" }).click();
+      await page.locator(".studio-shell.fullscreen").waitFor();
+      await page.getByRole("button", { name: "Toggle fullscreen" }).click();
+      await page.locator(".studio-shell:not(.fullscreen)").waitFor();
+
       await output.fill("saved.mp4");
       await page.getByRole("button", { name: "Save EDL" }).click();
       await page.getByText("Timeline EDL saved.").waitFor();

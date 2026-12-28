@@ -35,9 +35,42 @@ body,
   flex-direction: column;
   min-height: 100dvh;
   background: var(--bg-1);
+  color: var(--text-1);
+}
+
+.studio-shell[data-theme="light"] {
+  --bg-1: #f8fafc;
+  --bg-2: #ffffff;
+  --bg-3: #f1f5f9;
+  --text-1: #0f172a;
+  --text-2: #475569;
+  --border-1: #cbd5e1;
+  --accent: #2563eb;
+  --ok: #059669;
+  --warn: #d97706;
+  --err: #dc2626;
+}
+
+.studio-shell[data-theme="dark"] {
+  --bg-1: #0b0f17;
+  --bg-2: #131a26;
+  --bg-3: #1b2434;
+  --text-1: #eef3fa;
+  --text-2: #9aa8bc;
+  --border-1: #263245;
+  --accent: #5b8cff;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --err: #f87171;
 }
 
 .studio-shell.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100dvh;
+  overflow-y: auto;
   border-radius: 0;
 }
 
