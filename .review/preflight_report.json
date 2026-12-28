@@ -1,0 +1,206 @@
+{
+  "generated_at": "2026-12-28T01:08:52.320091+00:00",
+  "target_path": "C:\\Users\\Admin\\Downloads\\flow-mcp-main\\G-flow-mcp-app",
+  "diff_ref": null,
+  "summary": {
+    "total_source_files": 19,
+    "total_source_loc": 4311,
+    "test_files": 1,
+    "test_loc": 190,
+    "recommended_review_mode": "Full Mode",
+    "recommended_stack_references": [
+      "references/stacks/node_ts.md"
+    ]
+  },
+  "languages": {
+    "TypeScript": {
+      "files": 19,
+      "loc": 4311,
+      "test_files": 1
+    }
+  },
+  "manifests_and_lockfiles": [
+    "package-lock.json (Node.js Lockfile (package-lock.json))",
+    "package.json (Node.js (package.json))",
+    "tsconfig.json (TypeScript (tsconfig.json))"
+  ],
+  "ci_cd_configs": [],
+  "pattern_hit_counts": {
+    "PERF-PAT-SYNC-IN-NODE": 13,
+    "SEC-PAT-EVAL": 3
+  },
+  "pattern_hits": [
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/services.ts:58",
+      "snippet": "return candidates.find((p) => existsSync(p)) ?? candidates[0];"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/services.ts:63",
+      "snippet": "if (!existsSync(htmlPath)) {"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/services.ts:68",
+      "snippet": "return readFileSync(htmlPath, \"utf8\");"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "src/server/db/store.ts:32",
+      "snippet": "this.db.exec(\"PRAGMA journal_mode = WAL;\");"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "src/server/db/store.ts:34",
+      "snippet": "this.db.exec(\"PRAGMA foreign_keys = ON;\");"
+    },
+    {
+      "rule_id": "SEC-PAT-EVAL",
+      "pass": "Pass 3 (SEC)",
+      "severity_hint": "P1",
+      "title": "Dynamic code execution or unsafe deserialization (eval/exec/pickle/yaml.load)",
+      "location": "src/server/db/store.ts:39",
+      "snippet": "this.db.exec(`"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/engines/flow-cdp/chrome.ts:11",
+      "snippet": "if (process.env.G_FLOW_CHROME && existsSync(process.env.G_FLOW_CHROME)) {"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/engines/flow-cdp/chrome.ts:24",
+      "snippet": "return candidates.find((p) => p && existsSync(p));"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/engines/gemini-cloud/client.ts:39",
+      "snippet": "(existsSync(KEY_FILE) ? readFileSync(KEY_FILE, \"utf8\") : \"\")"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/engines/gemini-cloud/client.ts:65",
+      "snippet": "writeFileSync(KEY_FILE, key, { mode: 0o600 });"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/engines/gemini-cloud/client.ts:161",
+      "snippet": "writeFileSync(pcmPath, Buffer.from(part.inlineData.data, \"base64\"));"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/engines/gemini-cloud/client.ts:222",
+      "snippet": "writeFileSync(outPath, Buffer.from(imgPart.inlineData.data, \"base64\"));"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/engines/gemini-cloud/client.ts:251",
+      "snippet": "writeFileSync(outPath, Buffer.from(await res.arrayBuffer()));"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/media/smart-reframe.ts:37",
+      "snippet": "if (!existsSync(file)) throw new Error(`Video file not found: ${file}`);"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/media/timeline-nle.ts:33",
+      "snippet": "if (!existsSync(clip.file)) {"
+    },
+    {
+      "rule_id": "PERF-PAT-SYNC-IN-NODE",
+      "pass": "Pass 4 (PERF)",
+      "severity_hint": "P2",
+      "title": "Synchronous fs/crypto operation in JS/TS",
+      "location": "src/server/media/timeline-nle.ts:37",
+      "snippet": "if (edl.music_file && !existsSync(edl.music_file)) {"
+    }
+  ],
+  "comprehension_signals": {
+    "has_adr_or_architecture_docs": false,
+    "architecture_docs": [],
+    "opaque_hotspot_count": 3,
+    "opaque_hotspots": [
+      {
+        "path": "src/ui/App.tsx",
+        "loc": 863,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0085,
+        "max_indent_depth": 6,
+        "reasons": [
+          "oversized module (863 LOC)",
+          "low explanatory comment density (0.9%)",
+          "deep nesting (indent depth 6)"
+        ]
+      },
+      {
+        "path": "src/server/create-server.ts",
+        "loc": 837,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0075,
+        "max_indent_depth": 4,
+        "reasons": [
+          "oversized module (837 LOC)",
+          "low explanatory comment density (0.8%)"
+        ]
+      },
+      {
+        "path": "src/server/db/store.ts",
+        "loc": 445,
+        "critical_path": false,
+        "has_header_doc": false,
+        "comment_ratio": 0.0,
+        "max_indent_depth": 3,
+        "reasons": [
+          "oversized module (445 LOC)",
+          "low explanatory comment density (0.0%)"
+        ]
+      }
+    ]
+  }
+}

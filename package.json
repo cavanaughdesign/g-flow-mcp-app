@@ -1,0 +1,51 @@
+{
+  "name": "g-flow-mcp-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "G-Flow Pro: Premium MCP v2 Server & Multi-Surface Interactive MCP App for Google Flow + Direct Gemini Omni 1.2 Flash Studio, Visual NLE Timeline, Cast Vault, and AI Subject-Tracking 9:16 Reframing.",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
+  },
+  "bin": {
+    "g-flow-mcp-app": "dist/server/main.js"
+  },
+  "scripts": {
+    "build:ui": "vite build",
+    "build:server": "tsc -p tsconfig.server.json",
+    "build": "npm run build:ui && npm run build:server",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "start": "node dist/server/main.js --stdio",
+    "start:http": "node dist/server/main.js --http",
+    "studio": "node dist/server/main.js --studio",
+    "login": "node dist/server/main.js --login",
+    "dev:ui": "vite",
+    "dev:server": "tsx src/server/main.ts --http --no-standalone-ui",
+    "test": "vitest run",
+    "verify": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@modelcontextprotocol/core": "^2.4.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "lucide-react": "^0.511.0",
+    "playwright-core": "^1.58.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.2.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "g-flow-mcp-app",
+  "displayName": "G-Flow Pro Studio",
+  "version": "1.0.0",
+  "description": "Premium MCP v2 Server & Multi-Surface Interactive Studio for Google Flow CDP + Direct Gemini Cloud Video/TTS, Multi-Track NLE Timeline, Cast Vault, and Local 9:16 Smart Reframing.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open G-Flow Pro Studio and check my Flow session, credits, and Gemini Cloud readiness",
+    "Direct a 3-shot 9:16 product commercial with free keyframes first and a credit quote before video",
+    "Convert my 16:9 final cut to a 9:16 vertical Reel with local AI subject tracking"
+  ]
+}

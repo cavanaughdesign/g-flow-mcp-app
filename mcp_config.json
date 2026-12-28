@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "g-flow-mcp-app": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/dist/server/main.js", "--stdio", "--data_dir=${PLUGIN_DATA}"]
+    }
+  }
+}
